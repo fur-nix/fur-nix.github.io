@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furkan İlhan | Web, mobil oyun ve otomasyon</title>
+<meta name="description" content="Furkan İlhan: işletmeler için web siteleri, mobil uygulama ve oyunlar, iş otomasyonları. Yaptığım projeler ve iletişim.">
+<meta property="og:title" content="Furkan İlhan | Web, mobil oyun ve otomasyon">
+<meta property="og:description" content="İşletmeler için web siteleri, mobil uygulamalar ve iş otomasyonları.">
+<meta property="og:image" content="img/landing.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zemin:#EDF0F5; --kagit:#FFFFFF; --murekkep:#14203B; --gri:#56627A; --cizgi:#D5DBE6;
+  --mavi:#3C5BFF; --sari:#F5B82E; --nane:#3DBE8B; --mercan:#F06A5A;
+  --govde:"Onest",system-ui,sans-serif; --baslik:"Unbounded","Onest",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--zemin);color:var(--murekkep);font:400 17px/1.6 var(--govde);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mavi);outline-offset:3px;border-radius:4px}
+.kap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ust */
+.ust{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.ad{font:700 17px/1 var(--baslik);text-decoration:none;letter-spacing:-.01em}
+.ust nav{display:flex;gap:26px}
+.ust nav a{text-decoration:none;font-weight:500;color:var(--gri)}
+.ust nav a:hover{color:var(--murekkep)}
+
+/* giris */
+.giris{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:56px 0 96px}
+.giris h1{font:700 clamp(34px,4.6vw,56px)/1.08 var(--baslik);letter-spacing:-.025em;max-width:14ch}
+.giris p{color:var(--gri);font-size:19px;max-width:46ch;margin-top:22px}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.dugme{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .15s}
+.dugme:hover{transform:translateY(-2px)}
+.dugme.ana{background:var(--murekkep);color:#fff}
+.dugme.ikinci{border:1.5px solid var(--cizgi);background:var(--kagit)}
+
+/* blok tahtasi */
+.tahta{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;padding:12px;background:var(--murekkep);border-radius:18px;aspect-ratio:1;box-shadow:0 30px 60px -30px rgba(20,32,59,.55)}
+.tahta i{border-radius:5px;background:#1F2C4C}
+.tahta i.b{animation:dus .5s cubic-bezier(.3,1.4,.5,1) backwards;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.25)}
+.tahta i.m{background:var(--mavi)} .tahta i.s{background:var(--sari)} .tahta i.n{background:var(--nane)} .tahta i.k{background:var(--mercan)}
+@keyframes dus{from{transform:translateY(-120%);opacity:0}}
+
+/* bolumler */
+section{padding:88px 0;border-top:1px solid var(--cizgi)}
+.bas{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;margin-bottom:48px;align-items:end}
+.bas h2{font:700 clamp(26px,3vw,36px)/1.15 var(--baslik);letter-spacing:-.02em}
+.bas p{color:var(--gri);max-width:52ch}
+
+/* hizmetler */
+.hizmet{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hizmet div{padding:28px;background:var(--kagit);border-radius:14px;border-top:5px solid var(--renk)}
+.hizmet h3{font:600 20px/1.3 var(--govde);margin-bottom:10px}
+.hizmet p{color:var(--gri);font-size:16px}
+
+/* buyuk proje */
+.proje{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:72px}
+.proje:last-child{margin-bottom:0}
+.proje.tek{grid-template-columns:1fr;max-width:68ch;padding:28px 32px;background:var(--kagit);border-radius:16px}
+.proje.ters .gorsel{order:2}
+.gorsel{background:var(--kagit);border-radius:16px;overflow:hidden;border:1px solid var(--cizgi)}
+.gorsel.telefon{max-width:300px;justify-self:center;border:10px solid var(--murekkep);border-radius:34px}
+.proje h3{font:700 26px/1.2 var(--baslik);letter-spacing:-.015em;margin-bottom:14px}
+.proje p{color:var(--gri)}
+.proje ul{margin:18px 0 0;padding-left:20px;color:var(--gri)}
+.proje li{margin-bottom:6px}
+.teknik{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.teknik li{font-size:14px;font-weight:500;padding:4px 12px;border-radius:99px;background:var(--kagit);border:1px solid var(--cizgi);color:var(--murekkep);margin:0}
+.durum{display:inline-block;font-size:14px;font-weight:600;color:var(--murekkep);background:#FFF3D6;padding:3px 10px;border-radius:6px;margin-bottom:12px}
+.durum.yayin{background:#DDF5EA}
+
+/* oyunlar */
+.oyunlar{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.oyun{background:var(--kagit);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.oyun .ust-satir{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.oyun .ust-satir img{width:56px;height:56px;border-radius:14px}
+.oyun h3{font:600 18px/1.25 var(--govde)}
+.oyun small{color:var(--gri);font-size:14px}
+.oyun p{color:var(--gri);font-size:15px;flex:1}
+.oyun a{margin-top:14px;font-weight:600;color:var(--mavi)}
+.ekranlar{display:flex;gap:24px;justify-content:center;margin-top:48px}
+.ekranlar img{width:min(230px,30%);border:8px solid var(--murekkep);border-radius:28px}
+
+/* kucuk isler */
+.isler{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.is{background:var(--kagit);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.is img{aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--cizgi)}
+.is div{padding:22px;flex:1;display:flex;flex-direction:column}
+.is h3{font:600 19px/1.3 var(--govde);margin-bottom:8px}
+.is p{color:var(--gri);font-size:15px;flex:1}
+.is a{margin-top:14px;font-weight:600;color:var(--mavi)}
+
+/* hakkimda + iletisim */
+.hakkimda{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+.hakkimda h2{font:700 clamp(26px,3vw,36px)/1.15 var(--baslik);letter-spacing:-.02em}
+.hakkimda p{color:var(--gri);margin-bottom:14px;max-width:60ch}
+.iletisim{background:var(--murekkep);color:#fff;border-radius:22px;padding:64px 56px;margin:0 0 72px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.iletisim h2{font:700 clamp(26px,3.2vw,40px)/1.12 var(--baslik);letter-spacing:-.02em}
+.iletisim p{color:#B8C2D9;margin-top:14px;max-width:44ch}
+.posta{font:600 clamp(18px,2vw,22px)/1.3 var(--govde);color:#fff;text-decoration:none;border-bottom:2px solid var(--sari);padding-bottom:4px;word-break:break-all}
+.iletisim .dugme{background:var(--sari);color:var(--murekkep);margin-top:22px}
+footer{padding:0 0 40px;color:var(--gri);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .giris,.bas,.proje,.hakkimda,.iletisim{grid-template-columns:1fr}
+  .giris{padding:32px 0 64px;gap:40px}
+  .tahta{max-width:400px}
+  .proje.ters .gorsel{order:0}
+  .hizmet,.isler{grid-template-columns:1fr}
+  .oyunlar{grid-template-columns:1fr 1fr}
+  .iletisim{padding:44px 28px}
+  section{padding:64px 0}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .ust nav{gap:16px}
+  .oyunlar{grid-template-columns:1fr}
+  .ekranlar{gap:10px}
+  .ekranlar img{border-width:5px;border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .tahta i.b{animation:none}
+  .dugme{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="kap">
+  <header class="ust">
+    <a class="ad" href="#">Furkan İlhan</a>
+    <nav aria-label="Sayfa içi">
+      <a href="#isler">İşler</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="giris">
+      <div>
+        <h1>Web siteleri, mobil oyunlar ve iş otomasyonları yapıyorum.</h1>
+        <p>Eski ya da telefonda bozuk açılan sitenizi yenilerim. İşletmenize uygulama yazarım. Elle yaptığınız tekrar eden işleri otomatiğe bağlarım.</p>
+        <div class="dugmeler">
+          <a class="dugme ana" href="mailto:furknilhn@hotmail.com">Mail gönder</a>
+          <a class="dugme ikinci" href="#isler">Yaptığım işler</a>
+        </div>
+      </div>
+      <div class="tahta" id="tahta" aria-hidden="true"></div>
+    </div>
+
+    <section aria-labelledby="h-hizmet">
+      <div class="bas">
+        <h2 id="h-hizmet">Size ne yapabilirim</h2>
+        <p>Küçük işletmeler, dershaneler ve oteller için çalışıyorum. Siteyi ya da uygulamayı kurar, yayına alır, sonrasında da ilgilenirim.</p>
+      </div>
+      <div class="hizmet">
+        <div style="--renk:var(--mavi)">
+          <h3>Web sitesi kurma ve yenileme</h3>
+          <p>Telefonda düzgün açılan, hızlı, Google'da bulunan bir site. Mevcut sitenizdeki bozukluklar da düzeltilir.</p>
+        </div>
+        <div style="--renk:var(--sari)">
+          <h3>Mobil uygulama ve oyun</h3>
+          <p>Android ve iOS için uygulama. Google Play ve App Store'a yükleme dahil.</p>
+        </div>
+        <div style="--renk:var(--nane)">
+          <h3>Otomasyon ve botlar</h3>
+          <p>Veri toplama, Excel raporu, Telegram botu, web sitesine sohbet asistanı. Saatler süren işi dakikaya indirir.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="isler" aria-labelledby="h-egitim">
+      <div class="bas">
+        <h2 id="h-egitim">Eğitim yazılımları</h2>
+        <p>Dershaneler ve öğrenci koçları için yaptığım uygulamalar. Öğrenci, öğretmen ve yönetici aynı sistemi kendi ekranından kullanıyor.</p>
+      </div>
+
+      <article class="proje">
+        <div class="gorsel telefon"><img src="img/sinifarena.webp" width="390" height="685" alt="Sınıf Arena giriş ekranı: öğrenci, öğretmen ve kurum yöneticisi seçenekleri" loading="lazy"></div>
+        <div>
+          <span class="durum">Dershanede deneniyor</span>
+          <h3>Sınıf Arena</h3>
+          <p>Öğrenciler YKS'ye sınıfça, oyun oynar gibi hazırlanıyor. Öğretmen soru seti hazırlayıp canlı yarışma başlatıyor, öğrenciler kodla katılıyor.</p>
+          <ul>
+            <li>Şube sahibi, müdür, öğretmen ve öğrenci rolleri</li>
+            <li>121 konu, 305 hazır soru, canlı sınıf yarışması</li>
+            <li>Şube ve sınıf performansı, aylık rapor</li>
+          </ul>
+          <ul class="teknik"><li>Android</li><li>iOS</li><li>JavaScript</li><li>Capacitor</li></ul>
+        </div>
+      </article>
+
+      <article class="proje ters">
+        <div class="gorsel"><img src="img/rotakoc.webp" width="1100" height="619" alt="RotaKoç gelişim ve analiz ekranı: deneme netleri grafiği ve konu analizi" loading="lazy"></div>
+        <div>
+          <span class="durum">Yayına hazırlanıyor</span>
+          <h3>RotaKoç</h3>
+          <p>Öğrenci koçları ve rehber öğretmenler için takip paneli. Koç programı verir, öğrenci denemesini girer, sistem zayıf konuları kendisi çıkarır.</p>
+          <ul>
+            <li>Haftalık çalışma programı ve optik ile deneme girişi</li>
+            <li>Konu konu başarı analizi ve uyarı panosu</li>
+            <li>Velilere haftalık rapor</li>
+          </ul>
+          <ul class="teknik"><li>Laravel</li><li>PHP</li><li>MariaDB</li></ul>
+        </div>
+      </article>
+
+      <article class="proje tek">
+        <div>
+          <span class="durum">Müşteri işi</span>
+          <h3>Dershane sitesi ve öğrenci koçu paneli</h3>
+          <p>Bir özel öğretim kursu için kurum sitesi ve öğrencilere özel dijital koçluk paneli. Telefona uygulama gibi kurulabiliyor. Sınav takvimi, öğretmenler ve galeri siteden yönetiliyor.</p>
+          <ul class="teknik"><li>PWA</li><li>JavaScript</li><li>Firebase</li></ul>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="h-oyun">
+      <div class="bas">
+        <h2 id="h-oyun">Mobil oyunlar</h2>
+        <p>Kendi stüdyom 2Run Studio adıyla yayınladığım bulmaca oyunları. Reklam, uygulama içi satın alma ve çok dilli mağaza sayfaları dahil.</p>
+      </div>
+      <div class="oyunlar">
+        <article class="oyun">
+          <div class="ust-satir"><img src="img/ikon-slider.webp" width="56" height="56" alt=""><div><h3>Block Slider</h3><small>Bulmaca</small></div></div>
+          <p>Blokları kaydırıp sıraları tamamladığın bulmaca.</p>
+          <a href="https://play.google.com/store/apps/details?id=com.block.slide">Google Play'de aç</a>
+        </article>
+        <article class="oyun">
+          <div class="ust-satir"><img src="img/ikon-blockblast.webp" width="56" height="56" alt=""><div><h3>Magic Block Blast</h3><small>Blok bulmaca</small></div></div>
+          <p>Süreli ve süresiz mod, 6x6'dan 10x10'a üç tahta boyutu.</p>
+        </article>
+        <article class="oyun">
+          <div class="ust-satir"><img src="img/ikon-2048.webp" width="56" height="56" alt=""><div><h3>Magic 2048</h3><small>Fırlat ve birleştir</small></div></div>
+          <p>2048'in fırlatmalı hali. Temalar ve mağaza var.</p>
+        </article>
+        <article class="oyun">
+          <div class="ust-satir"><img src="img/ikon-wordmatch.webp" width="56" height="56" alt=""><div><h3>Word Match</h3><small>Kelime öğrenme</small></div></div>
+          <p>Beş mini oyunla oynarken İngilizce kelime öğreten oyun.</p>
+        </article>
+      </div>
+      <div class="ekranlar">
+        <img src="img/oyun-blockblast.webp" width="390" height="780" alt="Magic Block Blast ana menüsü" loading="lazy">
+        <img src="img/oyun-wordmatch.webp" width="390" height="693" alt="Word Match ana ekranı" loading="lazy">
+        <img src="img/oyun-2048.webp" width="390" height="780" alt="Magic 2048 ana menüsü" loading="lazy">
+      </div>
+    </section>
+
+    <section aria-labelledby="h-oto">
+      <div class="bas">
+        <h2 id="h-oto">Otomasyon ve web</h2>
+        <p>Bir işletmenin her gün elle yaptığı işi devralan araçlar. Demoları açıp deneyebilirsiniz.</p>
+      </div>
+      <div class="isler">
+        <article class="is">
+          <img src="img/toptanci.webp" width="1100" height="481" alt="Toptancı Bul arama ekranı" loading="lazy">
+          <div>
+            <h3>Toptancı Bul</h3>
+            <p>Giyim işi yapanlar için. Ürün adını yaz ya da fotoğrafını bırak; Instagram, Telegram ve toptan siteleri taranır, toptancılar telefon ve linkleriyle tek listede gelir. Windows uygulaması ve Telegram botu.</p>
+          </div>
+        </article>
+        <article class="is">
+          <img src="img/scraper.webp" width="1100" height="688" alt="Web'den toplanan verilerle hazırlanan Excel raporu" loading="lazy">
+          <div>
+            <h3>Veri toplayıcı ve Excel raporu</h3>
+            <p>Bir sitedeki 1.000 ürünü sayfa sayfa toplayıp grafikli, filtreli bir Excel dosyasına bir dakikada döker. Fiyat takibi ve firma listeleri için uyarlanabilir.</p>
+          </div>
+        </article>
+        <article class="is">
+          <img src="img/chatbot.webp" width="1100" height="688" alt="Diş kliniği sitesindeki sohbet asistanı" loading="lazy">
+          <div>
+            <h3>Site sohbet asistanı</h3>
+            <p>Bir klinik sitesi için örnek. Sık soruları yanıtlar, adım adım randevu alır, acil durumu insana devreder.</p>
+            <a href="demo/chatbot/">Demoyu dene</a>
+          </div>
+        </article>
+        <article class="is">
+          <img src="img/landing.webp" width="1100" height="688" alt="Flowly ürün tanıtım sayfası" loading="lazy">
+          <div>
+            <h3>Ürün tanıtım sayfası</h3>
+            <p>Telefondan masaüstüne uyumlu tek sayfa: fiyat tablosu, sık sorulanlar, başvuru formu. Hiçbir kütüphane kullanmadan hızlı açılır.</p>
+            <a href="demo/landing/">Demoyu dene</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-ben">
+      <div class="hakkimda">
+        <h2 id="h-ben">Hakkımda</h2>
+        <div>
+          <p>Yeni mezun bir yazılımcıyım. Web, mobil ve masaüstü tarafında çalışıyorum; yaptığım uygulamaları Google Play ve App Store'a kendim yayınlıyorum.</p>
+          <p>Siber Vatan programına katıldım.</p>
+          <p>İşe başlamadan önce ne yapacağımı, ne kadar süreceğini ve ücretini açıkça yazarım.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="iletisim" id="iletisim" aria-labelledby="h-ilet">
+    <div>
+      <h2 id="h-ilet">Siteniz ya da bir fikriniz varsa yazın.</h2>
+      <p>Ne istediğinizi bir iki cümleyle anlatmanız yeterli. Size mailinizden dönüş yaparım.</p>
+    </div>
+    <div>
+      <a class="posta" href="mailto:furknilhn@hotmail.com">furknilhn@hotmail.com</a><br>
+      <a class="dugme" href="mailto:furknilhn@hotmail.com">Mail gönder</a>
+    </div>
+  </aside>
+
+  <footer>
+    <span>Furkan İlhan, 2026</span>
+    <a href="https://github.com/fur-nix">GitHub</a>
+  </footer>
+</div>
+<script>
+// 8x8 blok tahtasi: bos hucreler + yukaridan dusen birkac parca (tek giris animasyonu)
+(function(){
+  var t=document.getElementById('tahta'); if(!t) return;
+  var p={
+    'm':[[5,0],[6,0],[7,0],[7,1],[6,4],[7,4],[7,5]],
+    's':[[4,2],[5,2],[5,3],[6,2],[3,6],[4,6],[4,7]],
+    'n':[[6,6],[7,6],[7,7],[6,7],[2,0],[3,0]],
+    'k':[[5,5],[6,5],[4,4],[5,4],[7,2],[7,3]]
+  }, h={}, sira=0;
+  Object.keys(p).forEach(function(r){p[r].forEach(function(c){h[c[0]+','+c[1]]=r;});});
+  for(var y=0;y<8;y++)for(var x=0;x<8;x++){
+    var i=document.createElement('i'), r=h[y+','+x];
+    if(r){i.className='b '+r;i.style.animationDelay=(0.25+(7-y)*0.09+x*0.02)+'s';}
+    t.appendChild(i);
+  }
+})();
+</script>
+</body>
+</html>

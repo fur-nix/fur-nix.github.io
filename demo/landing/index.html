@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowly – Automate the busywork</title>
+<meta name="description" content="Flowly connects your apps and automates repetitive tasks for small teams. Demo landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --bg-soft: #f5f7fb; --text: #0f172a; --muted: #5b6475;
+    --brand: #5b5bf6; --brand-2: #16c79a; --line: #e5e8f0; --card: #ffffff;
+    --radius: 16px; --shadow: 0 20px 50px -20px rgba(15, 23, 42, .25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1160px, 100% - 32px); margin-inline: auto; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 600; border: 0; cursor: pointer; font: inherit; font-weight: 600; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 10px 25px -10px var(--brand); }
+  .btn-ghost { background: transparent; border: 1px solid var(--line); }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--brand); background: #ecebff; padding: 6px 12px; border-radius: 999px; margin-bottom: 16px; }
+  h1 { font-size: clamp(36px, 6vw, 62px); line-height: 1.08; letter-spacing: -.03em; font-weight: 800; }
+  h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -.02em; font-weight: 800; }
+  .grad { background: linear-gradient(90deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  section { padding: 96px 0; }
+  .center { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+  .center p { color: var(--muted); font-size: 18px; margin-top: 14px; }
+
+  /* nav */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+  .logo i { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display: inline-block; }
+  .links { display: flex; gap: 32px; color: var(--muted); font-weight: 500; }
+  .links a:hover { color: var(--text); }
+  .menu-btn { display: none; background: none; border: 0; font-size: 26px; cursor: pointer; }
+
+  /* hero */
+  .hero { padding: 80px 0 60px; background: radial-gradient(circle at 85% 10%, #e7e6ff 0, transparent 40%), radial-gradient(circle at 10% 90%, #dcfaf1 0, transparent 40%); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .hero p.lead { font-size: 19px; color: var(--muted); margin: 22px 0 32px; max-width: 520px; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .trust { margin-top: 28px; color: var(--muted); font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .trust span::before { content: "✓ "; color: var(--brand-2); font-weight: 700; }
+  .mock { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: 20px; }
+  .mock-top { display: flex; gap: 6px; margin-bottom: 16px; }
+  .mock-top i { width: 10px; height: 10px; border-radius: 50%; background: #ff6b6b; }
+  .mock-top i:nth-child(2) { background: #ffd166; } .mock-top i:nth-child(3) { background: #06d6a0; }
+  .flow { display: grid; gap: 12px; }
+  .step { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft); }
+  .step b { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: #fff; font-size: 18px; flex: none; }
+  .step small { display: block; color: var(--muted); font-size: 13px; }
+  .step em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 600; color: #0a8f6a; background: #d8f7ec; padding: 4px 10px; border-radius: 999px; }
+  .arrow { text-align: center; color: var(--muted); line-height: 1; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .kpis div { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .kpis strong { font-size: 22px; display: block; }
+  .kpis span { font-size: 12px; color: var(--muted); }
+
+  .logos { padding: 36px 0; border-block: 1px solid var(--line); }
+  .logos .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; color: #9aa3b5; font-weight: 700; font-size: 20px; letter-spacing: .02em; }
+
+  /* features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .feature { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); transition: box-shadow .2s, transform .2s; }
+  .feature:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+  .feature .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: #ecebff; margin-bottom: 18px; }
+  .feature h3 { font-size: 19px; margin-bottom: 8px; }
+  .feature p { color: var(--muted); }
+
+  /* steps */
+  .how { background: var(--bg-soft); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: s; }
+  .steps div { background: #fff; border-radius: var(--radius); padding: 28px; border: 1px solid var(--line); }
+  .steps div::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; margin-bottom: 16px; }
+  .steps p { color: var(--muted); margin-top: 6px; }
+
+  /* pricing */
+  .toggle { display: inline-flex; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin-top: 24px; }
+  .toggle button { border: 0; background: none; padding: 9px 18px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; color: var(--muted); }
+  .toggle button.on { background: #fff; color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .toggle small { color: #0a8f6a; }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+  .plan { border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; }
+  .plan.pop { border: 2px solid var(--brand); box-shadow: var(--shadow); position: relative; }
+  .plan.pop::before { content: "Most popular"; position: absolute; top: -13px; left: 32px; background: var(--brand); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+  .price { font-size: 46px; font-weight: 800; margin: 14px 0 4px; }
+  .price span { font-size: 16px; color: var(--muted); font-weight: 500; }
+  .plan ul { list-style: none; margin: 22px 0 28px; display: grid; gap: 10px; flex: 1; }
+  .plan li::before { content: "✓"; color: var(--brand-2); font-weight: 800; margin-right: 10px; }
+  .plan .btn { justify-content: center; }
+
+  /* faq */
+  .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+  details { border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; background: #fff; }
+  summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+  summary::after { content: "+"; font-size: 22px; color: var(--brand); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin-top: 10px; }
+
+  /* contact */
+  .contact { background: linear-gradient(135deg, #1e1b4b, #312e81 60%, #0f766e); color: #fff; border-radius: 28px; padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .contact p { opacity: .85; margin-top: 14px; font-size: 18px; }
+  form { display: grid; gap: 12px; }
+  input, select, textarea { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.1); color: #fff; font: inherit; }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,.65); }
+  select option { color: #111; }
+  .err { color: #ffb4b4; font-size: 13px; min-height: 18px; }
+  .ok { background: rgba(22,199,154,.2); border: 1px solid var(--brand-2); padding: 16px; border-radius: 12px; display: none; }
+  form .btn { background: #fff; color: #1e1b4b; justify-content: center; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .contact { grid-template-columns: 1fr; }
+    .features, .steps, .plans { grid-template-columns: 1fr; }
+    .links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); }
+    .links.open { display: flex; }
+    .links a { padding: 16px 24px; border-top: 1px solid var(--line); }
+    .menu-btn { display: block; }
+    header .btn-primary { display: none; }
+    section { padding: 72px 0; }
+    .contact { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <nav class="container">
+    <a href="#" class="logo"><i></i>Flowly</a>
+    <div class="links" id="links">
+      <a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </div>
+    <a href="#contact" class="btn btn-primary">Start free trial</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">⚡ New: AI assistant for every workflow</span>
+      <h1>Automate the <span class="grad">busywork.</span><br>Grow the business.</h1>
+      <p class="lead">Flowly connects the apps your team already uses and handles the repetitive tasks – leads, invoices, reports and follow-ups – so you can focus on customers.</p>
+      <div class="cta">
+        <a href="#contact" class="btn btn-primary">Start free for 14 days →</a>
+        <a href="#how" class="btn btn-ghost">See how it works</a>
+      </div>
+      <div class="trust"><span>No credit card</span><span>Setup in 5 minutes</span><span>Cancel anytime</span></div>
+    </div>
+    <div class="mock reveal">
+      <div class="mock-top"><i></i><i></i><i></i></div>
+      <div class="flow">
+        <div class="step"><b style="background:#5b5bf6">✉</b><div>New lead from website form<small>Trigger · Contact form</small></div><em>Live</em></div>
+        <div class="arrow">↓</div>
+        <div class="step"><b style="background:#f59e0b">★</b><div>AI scores &amp; tags the lead<small>Action · Flowly AI</small></div><em>0.4s</em></div>
+        <div class="arrow">↓</div>
+        <div class="step"><b style="background:#16c79a">▦</b><div>Add row to Google Sheets + CRM<small>Action · Sheets, HubSpot</small></div><em>Done</em></div>
+      </div>
+      <div class="kpis">
+        <div><strong>12.4h</strong><span>saved / week</span></div>
+        <div><strong>1,280</strong><span>tasks run</span></div>
+        <div><strong>99.9%</strong><span>success rate</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="logos"><div class="container row"><span>NORTHWIND</span><span>Acme Co.</span><span>GLOBEX</span><span>Initech</span><span>Umbrella</span><span>Stark&amp;Co</span></div></div>
+
+<section id="features">
+  <div class="container">
+    <div class="center reveal"><span class="eyebrow">Features</span><h2>Everything you need to stop doing it by hand</h2><p>Build automations visually, let AI handle the tricky parts, and keep every tool in sync.</p></div>
+    <div class="features">
+      <div class="feature reveal"><div class="ic">🔗</div><h3>300+ integrations</h3><p>Gmail, Sheets, Slack, Shopify, HubSpot, WhatsApp and more – connected in a few clicks.</p></div>
+      <div class="feature reveal"><div class="ic">🤖</div><h3>Built-in AI</h3><p>Summarise emails, classify leads and draft replies automatically inside any workflow.</p></div>
+      <div class="feature reveal"><div class="ic">🧩</div><h3>Visual builder</h3><p>Drag-and-drop triggers and actions. No code needed – but code steps when you want them.</p></div>
+      <div class="feature reveal"><div class="ic">📊</div><h3>Live reports</h3><p>See time saved, tasks run and errors per workflow in one clean dashboard.</p></div>
+      <div class="feature reveal"><div class="ic">🔒</div><h3>Secure by default</h3><p>Encrypted credentials, role-based access and full audit logs for your team.</p></div>
+      <div class="feature reveal"><div class="ic">⏱</div><h3>Schedules &amp; retries</h3><p>Run on a schedule or instantly. Failed steps retry automatically and alert you.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="container">
+    <div class="center reveal"><span class="eyebrow">How it works</span><h2>From idea to running workflow in minutes</h2></div>
+    <div class="steps">
+      <div class="reveal"><h3>Connect your apps</h3><p>Sign in to the tools you use. Flowly stores credentials securely.</p></div>
+      <div class="reveal"><h3>Pick a trigger &amp; actions</h3><p>Start from 100+ templates or build your own flow step by step.</p></div>
+      <div class="reveal"><h3>Turn it on</h3><p>Flowly runs 24/7, retries on errors and reports the time you save.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="center reveal"><span class="eyebrow">Pricing</span><h2>Simple pricing that scales with you</h2>
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button class="on" data-period="monthly">Monthly</button>
+        <button data-period="yearly">Yearly <small>–20%</small></button>
+      </div>
+    </div>
+    <div class="plans">
+      <div class="plan reveal"><h3>Starter</h3><p style="color:var(--muted)">For solo founders</p>
+        <div class="price" data-m="0" data-y="0">$0<span>/mo</span></div>
+        <ul><li>5 active workflows</li><li>500 tasks / month</li><li>Core integrations</li></ul>
+        <a href="#contact" class="btn btn-ghost">Get started</a></div>
+      <div class="plan pop reveal"><h3>Team</h3><p style="color:var(--muted)">For growing teams</p>
+        <div class="price" data-m="29" data-y="23">$29<span>/mo</span></div>
+        <ul><li>Unlimited workflows</li><li>10,000 tasks / month</li><li>AI steps included</li><li>Priority support</li></ul>
+        <a href="#contact" class="btn btn-primary">Start free trial</a></div>
+      <div class="plan reveal"><h3>Business</h3><p style="color:var(--muted)">For larger companies</p>
+        <div class="price" data-m="79" data-y="63">$79<span>/mo</span></div>
+        <ul><li>100,000 tasks / month</li><li>SSO &amp; audit logs</li><li>Dedicated onboarding</li></ul>
+        <a href="#contact" class="btn btn-ghost">Contact sales</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="container">
+    <div class="center reveal"><span class="eyebrow">FAQ</span><h2>Questions? Answers.</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>Do I need to know how to code?</summary><p>No. Everything can be built with the visual editor. Developers can add custom code steps if they want.</p></details>
+      <details class="reveal"><summary>What happens when I run out of tasks?</summary><p>Your workflows keep their settings and resume next month, or you can upgrade instantly.</p></details>
+      <details class="reveal"><summary>Is my data safe?</summary><p>Credentials are encrypted at rest and in transit, and you control who on your team can access each workflow.</p></details>
+      <details class="reveal"><summary>Can I cancel anytime?</summary><p>Yes – cancel with one click from your account settings. No contracts.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="container">
+    <div class="contact reveal">
+      <div><h2>Ready to win back your week?</h2><p>Tell us what you'd like to automate and we'll send you a ready-made workflow within 24 hours.</p></div>
+      <form id="form" novalidate>
+        <input id="name" placeholder="Your name" autocomplete="name">
+        <input id="email" type="email" placeholder="Work email" autocomplete="email">
+        <select id="size"><option value="">Team size</option><option>Just me</option><option>2–10</option><option>11–50</option><option>50+</option></select>
+        <textarea id="msg" rows="3" placeholder="What would you like to automate?"></textarea>
+        <div class="err" id="err"></div>
+        <button class="btn" type="submit">Get my free workflow →</button>
+        <div class="ok" id="ok">✓ Thanks! We'll be in touch within 24 hours.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><span>© 2026 Flowly · Demo landing page (fictional brand)</span><span>Built with HTML, CSS &amp; vanilla JavaScript</span></div></footer>
+
+<script>
+  // mobile menu
+  const links = document.getElementById('links');
+  document.getElementById('menuBtn').addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // pricing toggle
+  document.querySelectorAll('.toggle button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.toggle button').forEach(b => b.classList.toggle('on', b === btn));
+    const yearly = btn.dataset.period === 'yearly';
+    document.querySelectorAll('.price').forEach(p => {
+      p.innerHTML = `$${yearly ? p.dataset.y : p.dataset.m}<span>/mo${yearly && p.dataset.y !== '0' ? ', billed yearly' : ''}</span>`;
+    });
+  }));
+
+  // scroll reveal
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // contact form validation
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const size = document.getElementById('size').value;
+    const err = document.getElementById('err');
+    if (name.length < 2) return err.textContent = 'Please enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err.textContent = 'Please enter a valid email address.';
+    if (!size) return err.textContent = 'Please select your team size.';
+    err.textContent = '';
+    e.target.querySelector('button').style.display = 'none';
+    document.getElementById('ok').style.display = 'block';
+  });
+</script>
+</body>
+</html>

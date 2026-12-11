@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrightSmile Dental – Support Chatbot Demo</title>
+<style>
+  :root { --brand: #0ea5a4; --brand-d: #0b7d7c; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --bot: #f1f5f9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: #f8fafc; min-height: 100vh; }
+
+  /* fake clinic website behind the widget */
+  .site header { display: flex; justify-content: space-between; align-items: center; padding: 20px 6vw; background: #fff; border-bottom: 1px solid var(--line); }
+  .site .logo { font-weight: 800; font-size: 20px; color: var(--brand-d); }
+  .site nav { display: flex; gap: 28px; color: var(--muted); }
+  .site .hero { padding: 90px 6vw; background: linear-gradient(120deg, #ecfeff, #f0fdf4); }
+  .site h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.1; max-width: 640px; }
+  .site p { color: var(--muted); font-size: 18px; max-width: 520px; margin: 18px 0 28px; }
+  .site .btn { display: inline-block; background: var(--brand); color: #fff; padding: 14px 22px; border-radius: 12px; font-weight: 600; }
+  .site .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 50px 6vw; }
+  .site .cards div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .site .cards b { display: block; margin-bottom: 6px; }
+
+  /* chat widget */
+  .launcher { position: fixed; right: 24px; bottom: 24px; width: 62px; height: 62px; border-radius: 50%; border: 0; background: var(--brand); color: #fff; font-size: 28px; cursor: pointer; box-shadow: 0 12px 30px -8px rgba(14,165,164,.7); }
+  .chat { position: fixed; right: 24px; bottom: 100px; width: 380px; max-width: calc(100vw - 32px); height: 600px; max-height: calc(100vh - 130px); background: #fff; border-radius: 20px; box-shadow: 0 30px 70px -20px rgba(15,23,42,.45); display: flex; flex-direction: column; overflow: hidden; transform-origin: bottom right; transition: transform .2s, opacity .2s; }
+  .chat.closed { transform: scale(.9); opacity: 0; pointer-events: none; }
+  .chat-head { background: linear-gradient(135deg, var(--brand), var(--brand-d)); color: #fff; padding: 16px 18px; display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; font-size: 20px; }
+  .chat-head small { display: block; opacity: .85; font-size: 12px; }
+  .chat-head small::before { content: "●"; color: #86efac; margin-right: 5px; }
+  .chat-head button { margin-left: auto; background: none; border: 0; color: #fff; font-size: 22px; cursor: pointer; }
+  .msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #fff; }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; white-space: pre-line; animation: pop .18s ease-out; }
+  .msg.bot { background: var(--bot); border-bottom-left-radius: 4px; align-self: flex-start; }
+  .msg.user { background: var(--brand); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+  .msg.card { background: #ecfdf5; border: 1px solid #a7f3d0; }
+  .typing { align-self: flex-start; background: var(--bot); padding: 12px 14px; border-radius: 16px; display: flex; gap: 4px; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; animation: blink 1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 10px; }
+  .chips button { border: 1px solid var(--brand); color: var(--brand-d); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  .chips button:hover { background: #ecfeff; }
+  .composer { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  .composer input { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font: inherit; font-size: 14.5px; outline: none; }
+  .composer input:focus { border-color: var(--brand); }
+  .composer button { border: 0; background: var(--brand); color: #fff; border-radius: 12px; padding: 0 16px; font-size: 18px; cursor: pointer; }
+  .foot { text-align: center; font-size: 11px; color: var(--muted); padding: 0 0 8px; }
+  @keyframes pop { from { transform: translateY(6px); opacity: 0; } }
+  @keyframes blink { 50% { opacity: .3; } }
+  @media (max-width: 760px) { .site nav { display: none; } .site .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="site">
+  <header><div class="logo">🦷 BrightSmile Dental</div><nav><span>Services</span><span>Prices</span><span>Team</span><span>Contact</span></nav></header>
+  <section class="hero">
+    <h1>Gentle, modern dental care for the whole family</h1>
+    <p>Check-ups, whitening, implants and emergency appointments – open six days a week.</p>
+    <span class="btn">Book an appointment</span>
+  </section>
+  <section class="cards">
+    <div><b>Check-up &amp; cleaning</b>From £60</div>
+    <div><b>Teeth whitening</b>From £250</div>
+    <div><b>Emergency care</b>Same-day slots</div>
+  </section>
+</div>
+
+<button class="launcher" id="launcher" aria-label="Open chat">💬</button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat with BrightSmile assistant">
+  <div class="chat-head">
+    <div class="avatar">🦷</div>
+    <div><b>Mia · BrightSmile assistant</b><small>Online – replies instantly</small></div>
+    <button id="close" aria-label="Close chat">×</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <form class="composer" id="composer">
+    <input id="input" placeholder="Type your question…" autocomplete="off">
+    <button aria-label="Send">➤</button>
+  </form>
+  <div class="foot">Demo assistant · fictional clinic</div>
+</div>
+
+<script>
+// ---- Knowledge base: each intent has keywords and an answer. ----
+// In production this layer is replaced/augmented by an LLM (OpenAI / Claude)
+// grounded on the clinic's documents, with the same lead-capture flow.
+const KB = [
+  { id: 'hours', keys: ['open', 'hour', 'time', 'close', 'when', 'saturday', 'sunday', 'weekend'],
+    answer: 'We are open:\nMon–Fri  8:00 – 19:00\nSaturday  9:00 – 14:00\nSunday  closed (emergency line available)' },
+  { id: 'prices', keys: ['price', 'cost', 'how much', 'fee', 'expensive', 'cheap', 'pay', '£'],
+    answer: 'Our most common treatments:\n• Check-up & cleaning – £60\n• Filling – from £90\n• Teeth whitening – from £250\n• Implant – from £1,800\nWould you like to book a visit?', chips: ['Book an appointment', 'Insurance'] },
+  { id: 'location', keys: ['where', 'address', 'location', 'park', 'parking', 'find you', 'directions'],
+    answer: 'You can find us at 24 Harbour Street, Bristol BS1 4XX. Free parking is available behind the building and we are 5 minutes from Temple Meads station.' },
+  { id: 'insurance', keys: ['insurance', 'nhs', 'cover', 'plan', 'bupa', 'denplan'],
+    answer: 'We accept most UK dental insurance plans (including Bupa and Denplan) and offer 0% finance on treatments over £500.' },
+  { id: 'emergency', keys: ['emergency', 'pain', 'hurt', 'broken', 'swollen', 'urgent', 'bleeding', 'toothache'],
+    answer: 'Sorry to hear that! 😟 We keep same-day emergency slots every day. If you are in severe pain you can also call our emergency line: 0117 555 0199.\nShall I book you the next emergency slot?', chips: ['Book an appointment', 'Talk to a human'] },
+  { id: 'whitening', keys: ['whiten', 'white', 'bleach', 'stain'],
+    answer: 'Professional whitening takes about 60 minutes and starts at £250, including a take-home top-up kit. A quick check-up is required first.' },
+  { id: 'human', keys: ['human', 'person', 'agent', 'staff', 'call me', 'speak', 'talk to'],
+    answer: 'Of course! I have notified our reception team – they usually reply within 10 minutes during opening hours. You can also call 0117 555 0100.' },
+  { id: 'thanks', keys: ['thank', 'thanks', 'great', 'perfect', 'cheers'],
+    answer: 'You are welcome! Anything else I can help with? 😊' },
+  { id: 'hello', keys: ['hi', 'hello', 'hey', 'good morning', 'good afternoon'],
+    answer: 'Hello! How can I help you today?' },
+];
+const BOOK_KEYS = ['book', 'appointment', 'appoint', 'schedule', 'reserve', 'visit', 'slot'];
+const DEFAULT_CHIPS = ['Opening hours', 'Prices', 'Book an appointment', 'I have tooth pain'];
+
+const $ = id => document.getElementById(id);
+const msgs = $('msgs'), chips = $('chips'), input = $('input');
+let flow = null;            // active lead-capture flow
+const lead = {};            // collected appointment data
+
+function add(text, who = 'bot', cls = '') {
+  const el = document.createElement('div');
+  el.className = `msg ${who} ${cls}`;
+  el.textContent = text;
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function setChips(list) {
+  chips.innerHTML = '';
+  (list || []).forEach(label => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.onclick = () => send(label);
+    chips.appendChild(b);
+  });
+}
+
+function botSay(text, chipList, cls) {
+  setChips([]);
+  const t = document.createElement('div');
+  t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+  msgs.appendChild(t); msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => { t.remove(); add(text, 'bot', cls); setChips(chipList); msgs.scrollTop = msgs.scrollHeight; }, 450 + Math.min(text.length * 6, 700));
+}
+
+// Score each intent by keyword hits; ties go to the first intent.
+function match(text) {
+  const t = ` ${text.toLowerCase()} `;
+  let best = null, score = 0;
+  for (const intent of KB) {
+    const s = intent.keys.reduce((n, k) => n + (t.includes(k.length <= 3 ? ` ${k}` : k) ? 1 : 0), 0);
+    if (s > score) { best = intent; score = s; }
+  }
+  return best;
+}
+
+// ---- Appointment lead-capture flow ----
+const STEPS = [
+  { key: 'name', ask: 'Great, let\'s book you in! 📅 What is your full name?',
+    valid: v => v.trim().split(/\s+/).length >= 2, error: 'Please enter your first and last name.' },
+  { key: 'phone', ask: n => `Thanks ${n.split(' ')[0]}! What is the best phone number to reach you?`,
+    valid: v => /^[+()\d\s-]{7,}$/.test(v) && v.replace(/\D/g, '').length >= 7, error: 'That doesn\'t look like a phone number – could you check it?' },
+  { key: 'reason', ask: 'What is the visit for?', chips: ['Check-up', 'Whitening', 'Tooth pain', 'Other'],
+    valid: v => v.trim().length >= 2, error: 'Please tell me briefly what the visit is for.' },
+  { key: 'day', ask: 'Which day suits you best?', chips: ['Monday', 'Wednesday', 'Friday', 'Saturday', 'Any day'],
+    valid: v => v.trim().length >= 3, error: 'Please choose a day.' },
+];
+
+function startFlow() { flow = 0; botSay(STEPS[0].ask); }
+
+function handleFlow(text) {
+  const step = STEPS[flow];
+  if (!step.valid(text)) return botSay(step.error, step.chips);
+  lead[step.key] = text.trim();
+  flow++;
+  if (flow < STEPS.length) {
+    const next = STEPS[flow];
+    return botSay(typeof next.ask === 'function' ? next.ask(lead.name) : next.ask, next.chips);
+  }
+  flow = null;
+  console.log('New lead captured →', lead);   // production: POST to CRM / Google Sheets / email
+  botSay(`✅ Request received!\n\nName: ${lead.name}\nPhone: ${lead.phone}\nReason: ${lead.reason}\nPreferred day: ${lead.day}\n\nOur reception will call you within 1 hour to confirm the exact time.`, ['Prices', 'Where are you?'], 'card');
+}
+
+function send(text) {
+  text = text.trim();
+  if (!text) return;
+  add(text, 'user');
+  input.value = '';
+  if (flow !== null) return handleFlow(text);
+  const lower = text.toLowerCase();
+  if (BOOK_KEYS.some(k => lower.includes(k))) return startFlow();
+  if (lower === 'opening hours') return botSay(KB[0].answer, DEFAULT_CHIPS);
+  const intent = match(text);
+  if (intent) return botSay(intent.answer, intent.chips || DEFAULT_CHIPS);
+  botSay('I\'m not sure about that one – I can help with opening hours, prices, insurance, emergencies or booking. Or I can pass you to our team.', ['Talk to a human', ...DEFAULT_CHIPS.slice(0, 3)]);
+}
+
+$('composer').addEventListener('submit', e => { e.preventDefault(); send(input.value); });
+$('launcher').onclick = () => $('chat').classList.toggle('closed');
+$('close').onclick = () => $('chat').classList.add('closed');
+
+add('Hi! 👋 I\'m Mia, the BrightSmile assistant. I can answer questions about treatments, prices and opening hours, or book you an appointment.');
+setChips(DEFAULT_CHIPS);
+
+// ?demo=1 plays a scripted conversation (used for the portfolio screenshot)
+if (new URLSearchParams(location.search).has('demo')) {
+  const script = ['How much is whitening?', 'Book an appointment', 'Sarah Thompson', '07700 900123', 'Whitening', 'Saturday'];
+  let i = 0;
+  const next = () => { if (i < script.length) { send(script[i++]); setTimeout(next, 1500); } };
+  setTimeout(next, 300);
+}
+</script>
+</body>
+</html>
